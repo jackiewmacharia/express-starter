@@ -1,13 +1,11 @@
 # Express + TypeScript Starter
 
-Express starter.
-
-## Setup
+### Setup
 pnpm install
 
 Server on http://localhost:3000 (override with PORT).
 
-## Scripts
+### Scripts
 - pnpm dev
 - pnpm build
 - pnpm start
@@ -16,11 +14,11 @@ Server on http://localhost:3000 (override with PORT).
 - pnpm test
 - pnpm test:e2e
 
-## Routes
+### Routes
 - `GET /` `{ "message": "Hello, World!" }`
 - `GET /health` `{ "status": "ok", "uptime": <seconds>, "timestamp": "<ISO date>" }`
 
-## Errors
+### Errors
 Endpoints go through a single global error-handling middleware (`src/common/filters/all-exceptions.filter.ts`) to normalize responses.
 
 ```json
