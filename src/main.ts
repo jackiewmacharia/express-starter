@@ -1,4 +1,4 @@
-import { createApp } from './app.module';
+import { createApp } from './app';
 
 function bootstrap() {
   const app = createApp();

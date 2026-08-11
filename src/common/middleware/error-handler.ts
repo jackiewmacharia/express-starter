@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import { HttpError } from '../errors/http-error';
 
 interface ErrorBody {
   statusCode: number;
@@ -7,24 +8,15 @@ interface ErrorBody {
   message: string | string[];
 }
 
-export class HttpException extends Error {
-  constructor(
-    public readonly status: number,
-    message: string | string[],
-  ) {
-    super(Array.isArray(message) ? message.join(', ') : message);
-  }
+export function notFoundHandler(req: Request, _res: Response, next: NextFunction): void {
+  next(new HttpError(404, `Cannot ${req.method} ${req.originalUrl}`));
 }
 
-export function notFoundHandler(
-  req: Request,
-  _res: Response,
-  next: NextFunction,
-): void {
-  next(new HttpException(404, `Cannot ${req.method} ${req.originalUrl}`));
-}
-
-export function allExceptionsFilter(
+/**
+ * Error-handling middleware (4-arg signature)
+ * normalizes every thrown error into one JSON envelope.
+ */
+export function errorHandler(
   exception: unknown,
   request: Request,
   response: Response,
@@ -45,14 +37,14 @@ export function allExceptionsFilter(
 }
 
 function getStatus(exception: unknown): number {
-  if (exception instanceof HttpException) {
+  if (exception instanceof HttpError) {
     return exception.status;
   }
   return 500;
 }
 
 function getMessage(exception: unknown): string | string[] {
-  if (exception instanceof HttpException) {
+  if (exception instanceof HttpError) {
     return exception.message;
   }
   return 'Internal server error';

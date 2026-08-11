@@ -1,7 +1,7 @@
 {
-  "name": "server",
+  "name": "express-starter",
   "version": "0.0.1",
-  "description": "",
+  "description": "Minimal Express + TypeScript starter: composition root, routes, services, and a global error-handling middleware.",
   "author": "",
   "private": true,
   "license": "UNLICENSED",

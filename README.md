@@ -19,7 +19,7 @@ Server on http://localhost:3000 (override with PORT).
 - `GET /health` `{ "status": "ok", "uptime": <seconds>, "timestamp": "<ISO date>" }`
 
 ### Errors
-Endpoints go through a single global error-handling middleware (`src/common/filters/all-exceptions.filter.ts`) to normalize responses.
+Endpoints go through a single global error-handling middleware (`src/common/middleware/error-handler.ts`) to normalize responses.
 
 ```json
 {

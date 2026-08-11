@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { createApp } from '../src/app.module';
+import { createApp } from '../src/app';
 
 describe('App (e2e)', () => {
   const app = createApp();
